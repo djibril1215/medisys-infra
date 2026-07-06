@@ -15,6 +15,7 @@ CREATE TABLE users (
 );
 GRANT ALL ON SCHEMA public TO medisys_user;
 GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO medisys_user;
+GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO medisys_user;
 
 -- ===== PATIENTS =====
 \c postgres
@@ -39,6 +40,7 @@ CREATE TABLE patients (
 );
 GRANT ALL ON SCHEMA public TO medisys_patients_user;
 GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO medisys_patients_user;
+GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO medisys_patients_user;
 
 -- ===== PERSONNEL =====
 \c postgres
@@ -63,6 +65,7 @@ CREATE TABLE personnel (
 );
 GRANT ALL ON SCHEMA public TO medisys_personnel_user;
 GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO medisys_personnel_user;
+GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO medisys_personnel_user;
 
 -- ===== CONSULTATIONS =====
 \c postgres
@@ -85,6 +88,7 @@ CREATE TABLE consultations (
 );
 GRANT ALL ON SCHEMA public TO medisys_consultations_user;
 GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO medisys_consultations_user;
+GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO medisys_consultations_user;
 
 -- ===== HOPITAUX =====
 \c postgres
@@ -118,3 +122,4 @@ CREATE TABLE transferts (
 );
 GRANT ALL ON SCHEMA public TO medisys_hopitaux_user;
 GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO medisys_hopitaux_user;
+GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO medisys_hopitaux_user;
