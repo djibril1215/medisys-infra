@@ -1,0 +1,133 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15
+    container_name: medisys-postgres
+    environment:
+      POSTGRES_PASSWORD: Djibril.12
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init-db.sql:/docker-entrypoint-initdb.d/init-db.sql
+    networks:
+      - medisys-network
+
+  auth-service:
+    build: ../medisys-auth
+    container_name: medisys-auth
+    ports:
+      - "3001:3001"
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: medisys_auth
+      DB_USER: medisys_user
+      DB_PASSWORD: Djibril.12
+      JWT_SECRET: une_cle_secrete_a_changer_en_production
+      JWT_EXPIRES_IN: 1h
+      PORT: 3001
+    depends_on:
+      - postgres
+    networks:
+      - medisys-network
+
+  patients-service:
+    build: ../medisys-patients
+    container_name: medisys-patients
+    ports:
+      - "3002:3002"
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: medisys_patients
+      DB_USER: medisys_patients_user
+      DB_PASSWORD: Djibril.12
+      JWT_SECRET: une_cle_secrete_a_changer_en_production
+      PORT: 3002
+    depends_on:
+      - postgres
+    networks:
+      - medisys-network
+
+  personnel-service:
+    build: ../medisys-personnel
+    container_name: medisys-personnel
+    ports:
+      - "3003:3003"
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: medisys_personnel
+      DB_USER: medisys_personnel_user
+      DB_PASSWORD: Djibril.12
+      JWT_SECRET: une_cle_secrete_a_changer_en_production
+      PORT: 3003
+    depends_on:
+      - postgres
+    networks:
+      - medisys-network
+
+  consultations-service:
+    build: ../medisys-consultations
+    container_name: medisys-consultations
+    ports:
+      - "3004:3004"
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: medisys_consultations
+      DB_USER: medisys_consultations_user
+      DB_PASSWORD: Djibril.12
+      JWT_SECRET: une_cle_secrete_a_changer_en_production
+      PORT: 3004
+    depends_on:
+      - postgres
+    networks:
+      - medisys-network
+
+  stats-service:
+    build: ../medisys-stats
+    container_name: medisys-stats
+    ports:
+      - "3005:3005"
+    environment:
+      JWT_SECRET: une_cle_secrete_a_changer_en_production
+      PORT: 3005
+      PATIENTS_SERVICE_URL: http://patients-service:3002
+      PERSONNEL_SERVICE_URL: http://personnel-service:3003
+      CONSULTATIONS_SERVICE_URL: http://consultations-service:3004
+    depends_on:
+      - patients-service
+      - personnel-service
+      - consultations-service
+    networks:
+      - medisys-network
+
+  hopitaux-service:
+    build: ../medisys-hopitaux
+    container_name: medisys-hopitaux
+    ports:
+      - "3006:3006"
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: medisys_hopitaux
+      DB_USER: medisys_hopitaux_user
+      DB_PASSWORD: Djibril.12
+      JWT_SECRET: une_cle_secrete_a_changer_en_production
+      PORT: 3006
+      PATIENTS_SERVICE_URL: http://patients-service:3002
+    depends_on:
+      - postgres
+      - patients-service
+    networks:
+      - medisys-network
+
+networks:
+  medisys-network:
+    driver: bridge
+
+volumes:
+  postgres_data:
