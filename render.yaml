@@ -1,0 +1,150 @@
+services:
+  - type: web
+    name: medisys-auth
+    runtime: node
+    region: frankfurt
+    plan: free
+    buildCommand: npm install
+    startCommand: node src/app.js
+    repo: https://github.com/djibril1215/medisys-auth
+    branch: main
+    envVars:
+      - key: DB_HOST
+        value: ep-proud-sound-asr6heug-pooler.c-4.eu-central-1.aws.neon.tech
+      - key: DB_PORT
+        value: 5432
+      - key: DB_NAME
+        value: medisys_auth
+      - key: DB_USER
+        value: neondb_owner
+      - key: DB_PASSWORD
+        value: npg_6oirvPMXDNU4
+      - key: DB_SSL
+        value: true
+      - key: JWT_SECRET
+        value: une_cle_secrete_a_changer_en_production
+      - key: JWT_EXPIRES_IN
+        value: 1h
+      - key: PERSONNEL_SERVICE_URL
+        value: https://medisys-personnel.onrender.com
+
+  - type: web
+    name: medisys-patients
+    runtime: node
+    region: frankfurt
+    plan: free
+    buildCommand: npm install
+    startCommand: node src/app.js
+    repo: https://github.com/djibril1215/medisys-patients
+    branch: main
+    envVars:
+      - key: DB_HOST
+        value: ep-proud-sound-asr6heug-pooler.c-4.eu-central-1.aws.neon.tech
+      - key: DB_PORT
+        value: 5432
+      - key: DB_NAME
+        value: medisys_patients
+      - key: DB_USER
+        value: neondb_owner
+      - key: DB_PASSWORD
+        value: npg_6oirvPMXDNU4
+      - key: DB_SSL
+        value: true
+      - key: JWT_SECRET
+        value: une_cle_secrete_a_changer_en_production
+
+  - type: web
+    name: medisys-personnel
+    runtime: node
+    region: frankfurt
+    plan: free
+    buildCommand: npm install
+    startCommand: node src/app.js
+    repo: https://github.com/djibril1215/medisys-personnel
+    branch: main
+    envVars:
+      - key: DB_HOST
+        value: ep-proud-sound-asr6heug-pooler.c-4.eu-central-1.aws.neon.tech
+      - key: DB_PORT
+        value: 5432
+      - key: DB_NAME
+        value: medisys_personnel
+      - key: DB_USER
+        value: neondb_owner
+      - key: DB_PASSWORD
+        value: npg_6oirvPMXDNU4
+      - key: DB_SSL
+        value: true
+      - key: JWT_SECRET
+        value: une_cle_secrete_a_changer_en_production
+
+  - type: web
+    name: medisys-consultations
+    runtime: node
+    region: frankfurt
+    plan: free
+    buildCommand: npm install
+    startCommand: node src/app.js
+    repo: https://github.com/djibril1215/medisys-consultations
+    branch: main
+    envVars:
+      - key: DB_HOST
+        value: ep-proud-sound-asr6heug-pooler.c-4.eu-central-1.aws.neon.tech
+      - key: DB_PORT
+        value: 5432
+      - key: DB_NAME
+        value: medisys_consultations
+      - key: DB_USER
+        value: neondb_owner
+      - key: DB_PASSWORD
+        value: npg_6oirvPMXDNU4
+      - key: DB_SSL
+        value: true
+      - key: JWT_SECRET
+        value: une_cle_secrete_a_changer_en_production
+
+  - type: web
+    name: medisys-stats
+    runtime: node
+    region: frankfurt
+    plan: free
+    buildCommand: npm install
+    startCommand: node src/app.js
+    repo: https://github.com/djibril1215/medisys-stats
+    branch: main
+    envVars:
+      - key: JWT_SECRET
+        value: une_cle_secrete_a_changer_en_production
+      - key: PATIENTS_SERVICE_URL
+        value: https://medisys-patients.onrender.com
+      - key: PERSONNEL_SERVICE_URL
+        value: https://medisys-personnel.onrender.com
+      - key: CONSULTATIONS_SERVICE_URL
+        value: https://medisys-consultations.onrender.com
+
+  - type: web
+    name: medisys-hopitaux
+    runtime: node
+    region: frankfurt
+    plan: free
+    buildCommand: npm install
+    startCommand: node src/app.js
+    repo: https://github.com/djibril1215/medisys-hopitaux
+    branch: main
+    envVars:
+      - key: DB_HOST
+        value: ep-proud-sound-asr6heug-pooler.c-4.eu-central-1.aws.neon.tech
+      - key: DB_PORT
+        value: 5432
+      - key: DB_NAME
+        value: medisys_hopitaux
+      - key: DB_USER
+        value: neondb_owner
+      - key: DB_PASSWORD
+        value: npg_6oirvPMXDNU4
+      - key: DB_SSL
+        value: true
+      - key: JWT_SECRET
+        value: une_cle_secrete_a_changer_en_production
+      - key: PATIENTS_SERVICE_URL
+        value: https://medisys-patients.onrender.com
