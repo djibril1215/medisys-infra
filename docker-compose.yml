@@ -26,6 +26,7 @@ services:
       DB_PASSWORD: Djibril.12
       JWT_SECRET: une_cle_secrete_a_changer_en_production
       JWT_EXPIRES_IN: 1h
+      PERSONNEL_SERVICE_URL: http://personnel-service:3003
       PORT: 3001
     depends_on:
       - postgres
